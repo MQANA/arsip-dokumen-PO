@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arsip Dokumen</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--accent:#4f46e5;--soft:#eef2ff;--danger:#dc2626;--g:linear-gradient(135deg,#6366f1,#2563eb);--sh:0 1px 2px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.06);--shh:0 2px 4px rgba(15,23,42,.06),0 14px 30px rgba(79,70,229,.18)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#141a2e;--ink:#e6eaf5;--mute:#94a0b8;--line:#232b45;--accent:#8b8bff;--soft:#1c2347;--danger:#f87171;--sh:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);--shh:0 2px 4px rgba(0,0,0,.35),0 14px 30px rgba(99,102,241,.25)}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ background:radial-gradient(900px 420px at 8% -8%,color-mix(in srgb,#6366f1 16%,transparent),transparent),radial-gradient(700px 380px at 100% 0,color-mix(in srgb,#2563eb 12%,transparent),transparent)}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding:26px 16px 80px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--g);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(79,70,229,.35);flex:none}
+h1{font-size:24px;margin:0;letter-spacing:-.02em;line-height:1.2;word-break:break-word}
+.sub{color:var(--mute);font-size:13px;margin-top:2px}
+.btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:10px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.btn:hover{border-color:var(--accent);box-shadow:var(--sh)}
+.btn.pri{background:var(--g);color:#fff;border-color:transparent;font-weight:600;box-shadow:0 6px 16px rgba(79,70,229,.3)}
+.btn.dng{color:var(--danger)}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap;font-size:13px;display:inline-flex;align-items:center;gap:7px;box-shadow:var(--sh)}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,#94a3b8)}
+.chip b{font-weight:600;color:var(--mute)}
+.chip.on{background:var(--g);border-color:transparent;color:#fff}
+.chip.on::before{background:#fff}
+.chip.on b{color:rgba(255,255,255,.85)}
+.tools{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:18px}
+.search,.tools select{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 14px;min-width:0;box-shadow:var(--sh)}
+.search{padding-left:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:14px center;background-size:18px}
+.search:focus,.tools select:focus,.fld input:focus,.fld select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.fol{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;min-width:0;box-shadow:var(--sh),inset 0 3px 0 var(--c);transition:transform .15s,box-shadow .15s,border-color .15s}
+.fol:hover{transform:translateY(-3px);box-shadow:var(--shh),inset 0 3px 0 var(--c);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.ic{color:var(--c);line-height:0;margin-bottom:4px}
+.fol .nm{font-weight:700;font-size:16px;word-break:break-word}
+.meta{color:var(--mute);font-size:13px}
+.tag{font-size:12px;font-weight:600;background:color-mix(in srgb,var(--c,var(--accent)) 14%,transparent);color:var(--c,var(--accent));border-radius:999px;padding:2px 10px;white-space:nowrap;align-self:flex-start}
+.hit{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{text-align:center;color:var(--mute);padding:56px 16px;border:2px dashed var(--line);border-radius:16px;background:color-mix(in srgb,var(--card) 60%,transparent)}
+mark{background:#fde68a;color:#1b2230;border-radius:3px;padding:0 1px}
+.back{background:none;border:0;color:var(--accent);cursor:pointer;padding:0;margin-bottom:12px;font-weight:600}
+.drop{border:2px dashed color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:18px;padding:30px 16px;text-align:center;cursor:pointer;background:var(--card);margin:6px 0 16px;transition:background .15s,border-color .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--soft)}
+.drop .upi{display:inline-flex;width:54px;height:54px;border-radius:50%;background:var(--soft);color:var(--accent);align-items:center;justify-content:center;margin-bottom:8px}
+.drop b{display:block;margin-bottom:2px;font-size:16px}
+.stat{font-size:13px;min-height:20px;margin-bottom:8px}
+.stat.err{color:var(--danger)}
+.files{display:flex;flex-direction:column;gap:10px}
+.file{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--sh)}
+.file .th{width:46px;height:46px;border-radius:10px;background:color-mix(in srgb,var(--c) 14%,transparent);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--c);overflow:hidden;flex:none}
+.file .th img{width:100%;height:100%;object-fit:cover}
+.file .info{flex:1;min-width:0}
+.file .fn{font-weight:600;word-break:break-word}
+.file a.fn{color:var(--ink);text-decoration:none}
+.file a.fn:hover{color:var(--accent);text-decoration:underline}
+.ov{position:fixed;inset:0;background:rgba(8,12,28,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:28px 12px;overflow-y:auto;z-index:10}
+.dlg{background:var(--card);border-radius:18px;width:100%;max-width:420px;padding:22px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.dlg h2{margin:0 0 14px;font-size:19px}
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fld label{font-size:13px;color:var(--mute)}
+.fld input,.fld select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;width:100%}
+.err{color:var(--danger);font-size:13px;min-height:18px;margin:0 0 6px}
+.foot{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+@media(max-width:560px){h1{font-size:20px}.grid{grid-template-columns:1fr 1fr;gap:10px}.fol{padding:13px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<!-- DAFTAR FOLDER -->
+<section id="vlist">
+  <div class="top">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div><h1>Arsip Dokumen</h1><div class="sub" id="sub">Memuat…</div></div></div>
+    <button class="btn pri" id="add">+ Folder baru</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="tools">
+    <input class="search" id="q" type="search" placeholder="Cari nama folder atau nama file…" autocomplete="off">
+    <select id="fsort" aria-label="Urutkan">
+      <option value="new">Terbaru</option>
+      <option value="nama">Nama A–Z</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="meta" style="margin-top:16px">Folder dan file tersimpan di Supabase dan terlihat oleh semua yang memakai aplikasi ini.</p>
+</section>
+
+<!-- ISI FOLDER -->
+<section id="vdet" hidden>
+  <button class="back" id="back">← Semua folder</button>
+  <div class="top">
+    <div><h1 id="dname"></h1><div class="sub" id="dmeta"></div></div>
+    <div class="acts">
+      <button class="btn" id="dren">Ubah nama</button>
+      <button class="btn dng" id="ddel">Hapus folder</button>
+    </div>
+  </div>
+  <div class="drop" id="drop" role="button" tabindex="0">
+    <span class="upi"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b>Klik untuk pilih file, atau tarik file ke sini</b>
+    <span class="meta">PDF, gambar, Word, Excel · maksimal 32 MB per file</span>
+  </div>
+  <input id="dfile" type="file" multiple hidden>
+  <div class="stat" id="dstat" role="status"></div>
+  <div class="files" id="dfiles"></div>
+</section>
+</div>
+
+<div class="ov" id="ov" hidden>
+  <form class="dlg" id="form" autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="ttl">
+    <h2 id="ttl">Folder baru</h2>
+    <div class="fld"><label for="f-jenis">Jenis dokumen</label><select id="f-jenis"></select></div>
+    <div class="fld"><label for="f-nama">Nama folder</label><input id="f-nama" type="text" placeholder="mis. PO0001"></div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="foot">
+      <button type="button" class="btn" id="cancel">Batal</button>
+      <button type="submit" class="btn pri" id="save">Simpan</button>
+    </div>
+  </form>
+</div>
+<div class="ov" id="ovc" hidden>
+  <div class="dlg" role="alertdialog" aria-modal="true">
+    <h2 id="ctitle">Hapus?</h2>
+    <p id="ctext" class="meta"></p>
+    <div class="foot">
+      <button class="btn" id="cno">Batal</button>
+      <button class="btn dng" id="cyes">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const JENIS=["PO","Invoice","Quotation","Surat Jalan","Kontrak","Faktur Pajak","Lainnya"];
+const PREFIX={"PO":"PO","Invoice":"INV","Quotation":"QUO","Surat Jalan":"SJ","Kontrak":"KTR","Faktur Pajak":"FP","Lainnya":""};
+const $=id=>document.getElementById(id);
+const tgl=t=>t?new Date(t).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):"";
+const size=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+function el(t,a={},k=[]){const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==="class")e.className=v;else if(x==="text")e.textContent=v;else if(x.startsWith("on"))e.addEventListener(x.slice(2),v);else e.setAttribute(x,v)}
+  for(const c of [].concat(k))if(c!=null)e.append(c);return e}
+const JCOL={"PO":"#4f46e5","Invoice":"#059669","Quotation":"#d97706","Surat Jalan":"#0891b2","Kontrak":"#9333ea","Faktur Pajak":"#e11d48","Lainnya":"#64748b"};
+const JC=j=>JCOL[j]||"#64748b";
+const EC=x=>{const e=(x.name.split(".").pop()||"").toLowerCase();return e==="pdf"?"#dc2626":/^(xlsx?|csv)$/.test(e)?"#16a34a":/^docx?$/.test(e)?"#2563eb":(x.type||"").startsWith("image/")?"#9333ea":"#64748b"};
+const FOLDER='<svg viewBox="0 0 48 40" width="46" height="38" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h10l5 5h17a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="currentColor" opacity=".35"/><path d="M4 17a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="currentColor"/></svg>';
+const ico=h=>{const s=document.createElement("span");s.className="ic";s.innerHTML=h;return s};
+function hl(text,words){
+  const f=document.createDocumentFragment();if(!words.length){f.append(text);return f}
+  const re=new RegExp("("+words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","gi");
+  text.split(re).forEach((p,i)=>f.append(i%2?el("mark",{text:p}):p));return f}
+
+let db=true,assets=true,folders=[],loaded=false;
+// ---------- Supabase ----------
+const SUPABASE_URL="https://pnjkngzsorrjqvuzfmcg.supabase.co";
+let SUPABASE_KEY=""; // isi dengan kunci "anon / publishable" dari Supabase, atau masukkan lewat layar awal
+try{SUPABASE_KEY=SUPABASE_KEY||localStorage.getItem("arsip_key")||""}catch(_){}
+const BUCKET="arsip";
+const H=(x={})=>({apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,...x});
+async function api(path,opt={}){
+  const r=await fetch(SUPABASE_URL+path,{...opt,headers:H(opt.headers)});
+  if(!r.ok){let m="HTTP "+r.status;try{const j=await r.json();m=j.message||j.error||m}catch(_){}throw new Error(m)}
+  return (r.headers.get("content-type")||"").includes("json")?r.json():null;
+}
+const JSONH={"Content-Type":"application/json"};
+const pub=p=>SUPABASE_URL+"/storage/v1/object/public/"+BUCKET+"/"+p.split("/").map(encodeURIComponent).join("/");
+async function refresh(){
+  const rows=await api("/rest/v1/arsip_folders?select=*,arsip_files(*)&order=created_at.desc");
+  folders=rows.map(d=>({id:d.id,nama:d.nama||"",jenis:d.jenis||"Lainnya",createdAt:+d.created_at||0,
+    files:(d.arsip_files||[]).map(x=>({id:x.id,name:x.name,type:x.type||"",size:+x.size||0,at:+x.at||0,path:x.path}))}));
+  loaded=true;if(inDetail())viewDetail();else viewList();
+}
+const saveFolder=async f=>{
+  await api("/rest/v1/arsip_folders?on_conflict=id",{method:"POST",headers:{...JSONH,Prefer:"resolution=merge-duplicates,return=minimal"},
+    body:JSON.stringify({id:f.id,nama:f.nama,jenis:f.jenis,created_at:f.createdAt,updated_at:Date.now()})});
+  await refresh();
+};
+const rmObj=path=>fetch(SUPABASE_URL+"/storage/v1/object/"+BUCKET+"/"+path.split("/").map(encodeURIComponent).join("/"),{method:"DELETE",headers:H()});
+async function delFolder(f){
+  for(const x of f.files||[])try{await rmObj(x.path)}catch(_){}
+  await api("/rest/v1/arsip_folders?id=eq."+encodeURIComponent(f.id),{method:"DELETE"});
+  await refresh();
+}
+async function putObj(path,file){
+  const r=await fetch(SUPABASE_URL+"/storage/v1/object/"+BUCKET+"/"+path,{method:"POST",headers:H({"Content-Type":file.type||"application/octet-stream"}),body:file});
+  if(!r.ok){let m="HTTP "+r.status;try{const j=await r.json();m=j.message||j.error||m}catch(_){}throw new Error(m)}
+}
+function thumb(x){return el("img",{alt:"",src:pub(x.path),loading:"lazy"})}
+function showSetup(){
+  $("sub").textContent="Perlu kunci Supabase";
+  const inp=el("input",{type:"text",id:"keyin",placeholder:"Tempel kunci anon / publishable di sini",style:"width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:10px 0"});
+  $("grid").replaceChildren(el("div",{class:"empty",style:"grid-column:1/-1;text-align:left"},[
+    el("b",{text:"Hubungkan ke Supabase",style:"display:block;color:var(--ink)"}),
+    "Salin kunci “anon / publishable” dari Supabase: Project Settings → API Keys. Kunci disimpan di browser ini.",inp,
+    el("button",{class:"btn pri",type:"button",onclick:async()=>{
+      const k=inp.value.trim();if(!k)return;SUPABASE_KEY=k;
+      try{await refresh();try{localStorage.setItem("arsip_key",k)}catch(_){}}catch(x){SUPABASE_KEY="";$("sub").textContent="Gagal terhubung: "+(x?.message||x)}
+    },text:"Sambungkan"})]));
+}
+let fJenis="",sort="new",q="",editing=null,onYes=null,lastSuggest="";
+const cur=()=>{const m=/^#f-(\w+)$/.exec(location.hash);return m?folders.find(f=>f.id===m[1]):null};
+const inDetail=()=>/^#f-/.test(location.hash);
+
+$("f-jenis").replaceChildren(...JENIS.map(j=>el("option",{value:j,text:j})));
+
+// ---------- daftar ----------
+function viewList(){
+  const words=q.toLowerCase().split(/\s+/).filter(Boolean);
+  const match=f=>{const h=(f.nama+" "+f.jenis+" "+(f.files||[]).map(x=>x.name).join(" ")).toLowerCase();return words.every(w=>h.includes(w))};
+  const r=folders.filter(f=>(!fJenis||f.jenis===fJenis)&&match(f));
+  r.sort(sort==="nama"?(a,b)=>a.nama.localeCompare(b.nama,"id",{numeric:true}):(a,b)=>b.createdAt-a.createdAt);
+  const cnt={};folders.forEach(f=>cnt[f.jenis]=(cnt[f.jenis]||0)+1);
+  const mk=(label,val,n)=>el("button",{class:"chip"+(fJenis===val?" on":""),style:"--c:"+(val?JC(val):"#94a3b8"),type:"button",onclick:()=>{fJenis=val;viewList()}},[label,el("b",{text:n})]);
+  $("chips").replaceChildren(mk("Semua","",folders.length),...JENIS.filter(j=>cnt[j]||fJenis===j).map(j=>mk(j,j,cnt[j]||0)));
+  $("sub").textContent=!loaded?"Memuat…":(r.length===folders.length?folders.length+" folder":r.length+" dari "+folders.length+" folder");
+  const G=$("grid");
+  if(!loaded){G.replaceChildren(el("div",{class:"empty",text:"Memuat folder…"}));return}
+  if(!r.length){G.replaceChildren(el("div",{class:"empty",style:"grid-column:1/-1",text:folders.length?"Tidak ada folder atau file yang cocok.":"Belum ada folder. Klik “+ Folder baru”, mis. PO0001."}));return}
+  G.replaceChildren(...r.map(f=>{
+    const fm=words.length?(f.files||[]).filter(x=>words.some(w=>x.name.toLowerCase().includes(w))).slice(0,3):[];
+    return el("button",{class:"fol",style:"--c:"+JC(f.jenis),type:"button",onclick:()=>{location.hash="f-"+f.id}},[
+      ico(FOLDER),
+      el("span",{class:"nm"},[hl(f.nama,words)]),
+      el("span",{class:"tag",text:f.jenis}),
+      el("span",{class:"meta",text:(f.files?.length||0)+" file · "+tgl(f.createdAt)}),
+      ...fm.map(x=>el("span",{class:"hit"},["📎 ",hl(x.name,words)]))]);
+  }));
+}
+$("q").addEventListener("input",e=>{q=e.target.value;viewList()});
+$("fsort").addEventListener("change",e=>{sort=e.target.value;viewList()});
+
+// ---------- isi folder ----------
+function viewDetail(){
+  const f=cur();
+  if(!f){ if(loaded){$("dname").textContent="Folder tidak ditemukan";$("dmeta").textContent="";$("dfiles").replaceChildren();$("drop").hidden=true;$("dren").hidden=$("ddel").hidden=true} return}
+  $("drop").hidden=!assets;$("dren").hidden=$("ddel").hidden=false;
+  $("dname").textContent=f.nama;
+  $("dmeta").textContent=f.jenis+" · "+(f.files?.length||0)+" file · dibuat "+tgl(f.createdAt);
+  const fs=[...(f.files||[])].sort((a,b)=>(b.at||0)-(a.at||0));
+  $("dfiles").replaceChildren(...(fs.length?fs.map(x=>{
+    const img=(x.type||"").startsWith("image/");
+    const ext=(x.name.split(".").pop()||"").slice(0,4).toUpperCase();
+    return el("div",{class:"file"},[
+      el("div",{class:"th",style:"--c:"+EC(x)},[img?thumb(x):ext]),
+      el("div",{class:"info"},[
+        el("a",{class:"fn",href:pub(x.path),target:"_blank",rel:"noopener",text:x.name}),
+        el("div",{class:"meta",text:size(x.size||0)+(x.at?" · "+tgl(x.at):"")})]),
+      el("button",{class:"btn sm dng",type:"button",onclick:()=>ask("Hapus file?",x.name+" akan dihapus permanen dari folder "+f.nama+".",()=>delFile(f,x)),text:"Hapus"})]);
+  }):[el("div",{class:"empty",text:assets?"Folder masih kosong. Unggah file pertama di atas.":"Folder masih kosong."})]));
+}
+async function upload(list){
+  const f=cur();if(!f||!assets||!db||!list.length)return;
+  const st=$("dstat");st.className="stat";const added=[],fail=[];
+  for(let i=0;i<list.length;i++){
+    st.textContent="Mengunggah "+(i+1)+" dari "+list.length+"…";
+    const file=list[i];
+    try{const id="b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const ext=((file.name.match(/\.[A-Za-z0-9]{1,8}$/)||[""])[0]).toLowerCase();const path=f.id+"/"+id+ext;await putObj(path,file);added.push({id,folder_id:f.id,name:file.name,type:file.type||"",size:file.size,path,at:Date.now()})}
+    catch(x){fail.push(file.name+" ("+(x?.message||"gagal")+")")}
+  }
+  try{
+    if(added.length){
+      await api("/rest/v1/arsip_files",{method:"POST",headers:{...JSONH,Prefer:"return=minimal"},body:JSON.stringify(added)});
+      await refresh();
+    }
+    st.className="stat"+(fail.length?" err":"");
+    st.textContent=(added.length?added.length+" file tersimpan. ":"")+(fail.length?"Gagal: "+fail.join("; "):"");
+  }catch(x){st.className="stat err";st.textContent="Gagal menyimpan: "+(x?.message||x)}
+}
+async function delFile(f,x){
+  await api("/rest/v1/arsip_files?id=eq."+encodeURIComponent(x.id),{method:"DELETE"});
+  try{await rmObj(x.path)}catch(_){}
+  await refresh();
+}
+$("drop").onclick=()=>$("dfile").click();
+$("drop").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("dfile").click()}});
+$("dfile").addEventListener("change",async e=>{const l=[...e.target.files];e.target.value="";await upload(l)});
+for(const t of["dragenter","dragover"])$("drop").addEventListener(t,e=>{e.preventDefault();$("drop").classList.add("over")});
+for(const t of["dragleave","drop"])$("drop").addEventListener(t,e=>{e.preventDefault();$("drop").classList.remove("over")});
+$("drop").addEventListener("drop",e=>upload([...(e.dataTransfer?.files||[])]));
+$("back").onclick=()=>{location.hash=""};
+$("dren").onclick=()=>openForm(cur());
+$("ddel").onclick=()=>{const f=cur();if(f)ask("Hapus folder?","Folder "+f.nama+(f.files?.length?" beserta "+f.files.length+" file di dalamnya":"")+" akan dihapus permanen.",async()=>{
+  await delFolder(f);
+  location.hash="";})};
+
+// ---------- form folder ----------
+function suggest(j){
+  const p=PREFIX[j]||"";if(!p)return "";
+  let max=0;folders.forEach(f=>{const m=new RegExp("^"+p+"(\\d+)$","i").exec(f.nama);if(m)max=Math.max(max,+m[1])});
+  return p+String(max+1).padStart(4,"0");
+}
+function openForm(f){
+  editing=f||null;
+  $("ttl").textContent=f?"Ubah folder":"Folder baru";
+  $("f-jenis").value=f?.jenis||fJenis||JENIS[0];
+  lastSuggest=f?"":suggest($("f-jenis").value);
+  $("f-nama").value=f?.nama||lastSuggest;
+  $("err").textContent="";$("save").disabled=false;
+  $("ov").hidden=false;$("f-nama").focus();$("f-nama").select();
+}
+$("f-jenis").addEventListener("change",()=>{
+  if(editing)return;const n=$("f-nama");
+  if(!n.value||n.value===lastSuggest){lastSuggest=suggest($("f-jenis").value);n.value=lastSuggest}
+});
+const closeForm=()=>{$("ov").hidden=true;editing=null};
+$("add").onclick=()=>openForm(null);
+$("cancel").onclick=closeForm;
+$("ov").addEventListener("mousedown",e=>{if(e.target===$("ov"))closeForm()});
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const nama=$("f-nama").value.trim(),jenis=$("f-jenis").value,err=$("err");
+  if(!nama){err.textContent="Nama folder wajib diisi.";return}
+  if(folders.some(f=>f.nama.toLowerCase()===nama.toLowerCase()&&f.id!==editing?.id)){err.textContent="Folder dengan nama itu sudah ada.";return}
+  if(!db){err.textContent="Belum tersambung ke Supabase.";return}
+  $("save").disabled=true;
+  try{
+    const id=editing?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    await saveFolder({id,nama,jenis,createdAt:editing?.createdAt||Date.now()});
+    const wasNew=!editing;closeForm();
+    if(wasNew)location.hash="f-"+id;
+  }catch(x){err.textContent="Gagal menyimpan: "+(x?.message||x);$("save").disabled=false}
+});
+
+// ---------- konfirmasi ----------
+function ask(title,text,fn){$("ctitle").textContent=title;$("ctext").textContent=text;onYes=fn;$("cyes").disabled=false;$("ovc").hidden=false}
+$("cno").onclick=()=>{$("ovc").hidden=true;onYes=null};
+$("cyes").onclick=async()=>{const fn=onYes;if(!fn)return;$("cyes").disabled=true;try{await fn()}catch(x){}$("ovc").hidden=true;onYes=null};
+addEventListener("keydown",e=>{if(e.key==="Escape"){$("ov").hidden=true;$("ovc").hidden=true}});
+
+// ---------- rute & data ----------
+function route(){
+  const d=inDetail();$("vlist").hidden=d;$("vdet").hidden=!d;
+  if(d){$("dstat").textContent="";viewDetail()}else viewList();
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+route();
+(async()=>{
+  if(!SUPABASE_KEY){showSetup();return}
+  try{await refresh()}catch(x){$("sub").textContent="Gagal terhubung ke Supabase: "+(x?.message||x)}
+})();
+const autoRefresh=()=>{if(SUPABASE_KEY&&loaded&&!document.hidden&&$("ov").hidden&&$("ovc").hidden)refresh().catch(()=>{})};
+setInterval(autoRefresh,30000);document.addEventListener("visibilitychange",autoRefresh);
+</script>
+</body>
+</html>
