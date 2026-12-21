@@ -160,10 +160,10 @@ function hl(text,words){
 let db=true,assets=true,folders=[],loaded=false;
 // ---------- Supabase ----------
 const SUPABASE_URL="https://pnjkngzsorrjqvuzfmcg.supabase.co";
-let SUPABASE_KEY=""; // isi dengan kunci "anon / publishable" dari Supabase, atau masukkan lewat layar awal
+let SUPABASE_KEY="sb_publishable_-oxdVURFJju3QXCxRZ_pAw_pXSJZhZH"; // kunci publishable (aman dipasang di web). JANGAN pernah memakai secret key.
 try{SUPABASE_KEY=SUPABASE_KEY||localStorage.getItem("arsip_key")||""}catch(_){}
 const BUCKET="arsip";
-const H=(x={})=>({apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,...x});
+const H=(x={})=>({apikey:SUPABASE_KEY,...(SUPABASE_KEY.startsWith("eyJ")?{Authorization:"Bearer "+SUPABASE_KEY}:{}),...x});
 async function api(path,opt={}){
   const r=await fetch(SUPABASE_URL+path,{...opt,headers:H(opt.headers)});
   if(!r.ok){let m="HTTP "+r.status;try{const j=await r.json();m=j.message||j.error||m}catch(_){}throw new Error(m)}
@@ -344,7 +344,7 @@ addEventListener("hashchange",route);
 route();
 (async()=>{
   if(!SUPABASE_KEY){showSetup();return}
-  try{await refresh()}catch(x){$("sub").textContent="Gagal terhubung ke Supabase: "+(x?.message||x)}
+  try{await refresh()}catch(x){const m=x?.message||String(x);$("sub").textContent="Gagal terhubung ke Supabase: "+m;if(/api key|jwt|invalid/i.test(m)){SUPABASE_KEY="";showSetup()}}
 })();
 const autoRefresh=()=>{if(SUPABASE_KEY&&loaded&&!document.hidden&&$("ov").hidden&&$("ovc").hidden)refresh().catch(()=>{})};
 setInterval(autoRefresh,30000);document.addEventListener("visibilitychange",autoRefresh);
